@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # JWT
-    SECRET_KEY: str = "e978ba56ecdfa02327ff04a8aa1f5dd308cedb2a2b666e5155d2b57612958e3f"
+    # Set SECRET_KEY in the environment (.env locally, Railway variables in production).
+    SECRET_KEY: str = "dev-only-insecure-key-change-me"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -27,8 +28,8 @@ class Settings(BaseSettings):
     # SMTP — email verification
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
-    SMTP_USER: str = "financial.wisdom.auth@gmail.com"           # Gmail adresi
-    SMTP_PASSWORD: str = "hmwb jiym uzwx mdpl"       # Gmail uygulama şifresi (App Password)
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
     EMAILS_ENABLED: bool = True  # True yapınca gerçek mail gönderir
 
     # Market data cache TTL
